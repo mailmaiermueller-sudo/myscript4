@@ -1,0 +1,748 @@
+-- SERVICES
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+
+-- ALTES UI LÖSCHEN (RESETS)
+if CoreGui:FindFirstChild("PurpleSystem") then CoreGui.PurpleSystem:Destroy() end
+
+local sg = Instance.new("ScreenGui")
+sg.Name = "PurpleSystem"
+sg.Parent = CoreGui
+sg.IgnoreGuiInset = true
+
+-- FARBEN (Bright Purple Theme)
+local accentColor = Color3.fromRGB(191, 64, 255)
+local bgColor = Color3.fromRGB(15, 15, 15)
+local secondaryColor = Color3.fromRGB(30, 30, 30)
+
+----------------------------------------------------------------
+-- 1. KEY SYSTEM FRAME (Das Login Fenster)
+----------------------------------------------------------------
+local keyFrame = Instance.new("Frame")
+keyFrame.Size = UDim2.new(0, 300, 0, 180)
+keyFrame.Position = UDim2.new(0.5, -150, 0.5, -90)
+keyFrame.BackgroundColor3 = bgColor
+keyFrame.Parent = sg
+
+local keyCorner = Instance.new("UICorner", keyFrame)
+local keyLine = Instance.new("Frame", keyFrame)
+keyLine.Size = UDim2.new(1, 0, 0, 3)
+keyLine.BackgroundColor3 = accentColor
+
+local keyTitle = Instance.new("TextLabel", keyFrame)
+keyTitle.Text = "Key System" -- Name wurde angepasst
+keyTitle.Size = UDim2.new(1, 0, 0, 40)
+keyTitle.BackgroundTransparency = 1
+keyTitle.TextColor3 = Color3.new(1,1,1)
+keyTitle.Font = Enum.Font.GothamBold
+keyTitle.TextSize = 16
+
+local keyInput = Instance.new("TextBox", keyFrame)
+keyInput.PlaceholderText = "Enter Key..."
+keyInput.Size = UDim2.new(0.8, 0, 0, 40)
+keyInput.Position = UDim2.new(0.1, 0, 0.4, 0)
+keyInput.BackgroundColor3 = secondaryColor
+keyInput.TextColor3 = Color3.new(1,1,1)
+keyInput.Text = ""
+Instance.new("UICorner", keyInput)
+
+local keyBtn = Instance.new("TextButton", keyFrame)
+keyBtn.Text = "LOGIN"
+keyBtn.Size = UDim2.new(0.8, 0, 0, 40)
+keyBtn.Position = UDim2.new(0.1, 0, 0.7, 0)
+keyBtn.BackgroundColor3 = accentColor
+keyBtn.TextColor3 = Color3.new(1,1,1)
+keyBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", keyBtn)
+
+----------------------------------------------------------------
+-- 2. MAIN MENU FRAME (Das Menü nach dem Login)
+----------------------------------------------------------------
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 0, 0, 0)
+mainFrame.Position = UDim2.new(0, 0, 0, -0)
+mainFrame.BackgroundColor3 = bgColor
+mainFrame.Visible = false 
+mainFrame.Parent = sg
+
+Instance.new("UICorner", mainFrame)
+local mainLine = Instance.new("Frame", mainFrame)
+mainLine.Size = UDim2.new(0, 0, 0, 0)
+mainLine.BackgroundColor3 = accentColor
+
+local mainTitle = Instance.new("TextLabel", mainFrame)
+mainTitle.Text = "BRIGHT PURPLE MENU"
+mainTitle.Size = UDim2.new(0, 0, 0, 0)
+mainTitle.TextColor3 = Color3.new(0,0,0)
+mainTitle.BackgroundTransparency = 1
+mainTitle.Font = Enum.Font.GothamBold
+
+----------------------------------------------------------------
+-- LOGIK
+----------------------------------------------------------------
+local CORRECT_KEY = "PURPLE-LAVA-2026-X" -- Dein neuer Key
+
+keyBtn.MouseButton1Click:Connect(function()
+    if keyInput.Text == CORRECT_KEY then
+        keyBtn.Text = "SUCCESS"
+        keyBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+        
+        task.wait(0.5)
+        
+        -- Wechsel zum Menü
+        keyFrame.Visible = false
+        mainFrame.Visible = true
+        
+        -- Animation
+        mainFrame.Size = UDim2.new(0, 0, 0, 0)
+        mainFrame:TweenSize(UDim2.new(0, 9, 0, 9), "Out", "Back", 0.5)
+    else
+        keyBtn.Text = "WRONG KEY"
+        keyBtn.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+        task.wait(1)
+        keyBtn.Text = "LOGIN"
+        keyBtn.BackgroundColor3 = accentColor
+    end
+end)
+wait((30))
+-- Ziehbar machen
+keyFrame.Active = true
+keyFrame.Draggable = true
+mainFrame.Active = true
+mainFrame.Draggable = true
+--// Self leaked
+VIN9 = {
+    Silent = {
+        ["Enabled"] = false,
+        ["Prediction"] = 0.138,
+        ["Part"] = "HumanoidRootPart",
+        ["UseAirPart"] = false,
+        ["AirPart"] = "Head",
+        ["UseClosestPart"] = false,
+        ["Hitchance"] = 100,
+        ["AntiGroundShots"] = false,
+        ["AntiGroundValue"] = 5,
+        ["AntiGroundActivation"] = -15,
+        ["Resolver"] = false,
+        ["ResolverTune"] = 0.13,
+        ["KoCheck"] = false,
+        ["GrabbedCheck"] = false,
+        ["SilentSwitch"] = false,
+        ["Keybind"] = "p",
+        FieldOfView = {
+            ["Visible"] = false,
+            ["Filled"] = false,
+            ["Color"] = Color3.fromRGB(255,255,255),
+            ["Transparency"] = 1,
+            ["Radius"] = 30,
+        },
+    },
+    Cam = {
+        ["Enabled"] = false,
+        ["Prediction"] = 0.13,
+        ["Part"] = "Head",
+        ["Keybind"] = "c",
+        ["UseShake"] = false,
+        ["ShakeMultiplyer"] = 1,
+        ["ShakeValue"] = 40,
+        ["UseSmoothing"] = false,
+        ["SmoothingAmount"] = 0.02,
+        ["EasingStyle"] = Enum.EasingStyle.Linear,
+        ["EasingDirection"] = Enum.EasingDirection.In,
+        ["Resolver"] = false,
+        ["ResolverTune"] = 0.13,
+        ["UseCircleRadius"] = false,
+        ["UnlockOnTargetDeath"] = false,
+        ["UnlockOnOwnDeath"] = false,
+        FieldOfView = {
+            ["Visible"] = false,
+            ["Filled"] = false,
+            ["Color"] = Color3.fromRGB(255,255,144),
+            ["Transparency"] = 1,
+            ["Radius"] = 30,
+        },
+    },
+    Both = {
+        ["Notifications"] = false,
+        ["Duration"] = 3,
+        ["VisibleCheck"] = false,
+        ["FriendCheck"] = false,
+        ["CrewCheck"] = false,
+        ["TeamCheck"] = false,
+    },
+    Target = {
+        ["Enabled"] = ( false ),
+        ["Keybind"] = ( "c" ),
+        ["Prediction"] = ( 0.138 ),
+        ["Part"] = ( "HumanoidRootPart" ),
+        ["Spectate"] = false,
+        ["LookAt"] = false,
+        ["Resolver"] = false,
+        ["ResolverTune"] = 0.138,
+        ["TargetStrafe"] = false,
+        ["StrafeRadius"] = 10,
+        ["StrafeSpeed"] = 10,
+        ["StrafeHeight"] = 4,
+        ["Notify"] = false,
+        Drawings = {
+            ["Tracer"] = false,
+            ["Color"] = Color3.fromRGB(255,255,255),
+            ["Thickness"] = 1,
+            ["Transparency"] = 1,
+        },
+    },
+    Visuals = {
+        ["Enabled"] = false,
+        ["Box"] = false,
+        ["HealthBar"] = false,
+        ["Distance"] = false,
+        ["Username"] = false,
+        ["Skeleton"] = false,
+        ["Color"] = Color3.fromRGB(255, 255, 255)
+    }
+}
+
+local Mouse = game:GetService("Players").LocalPlayer:GetMouse()
+local Camera = game:GetService("Workspace").CurrentCamera
+
+local hojixvChosenPlayer
+local angle = 0 
+local hojixvz
+local MrChosenOne
+local CamLocking
+local Tracer = Drawing.new("Line")
+local hojixv = Drawing.new("Circle")
+
+local cframespeedtoggle = false
+local speedvalue = 2
+
+hojixv.Color = VIN9.Silent.FieldOfView.Color
+hojixv.Thickness = 1
+hojixv.NumSides = 9e9
+hojixv.Radius = VIN9.Silent.FieldOfView.Radius*3
+hojixv.Transparency = VIN9.Silent.FieldOfView.Transparency
+hojixv.Visible = VIN9.Silent.FieldOfView.Visible
+hojixv.Filled = VIN9.Silent.FieldOfView.Filled
+
+local CamCircleFOV = Drawing.new("Circle")
+CamCircleFOV.Color = VIN9.Cam.FieldOfView.Color
+CamCircleFOV.Thickness = 1
+CamCircleFOV.NumSides = 9e9
+CamCircleFOV.Radius = VIN9.Cam.FieldOfView.Radius*3
+CamCircleFOV.Transparency = VIN9.Cam.FieldOfView.Transparency
+CamCircleFOV.Visible = VIN9.Cam.FieldOfView.Visible
+CamCircleFOV.Filled = VIN9.Cam.FieldOfView.Filled
+
+game:GetService("RunService").heartbeat:Connect(function()
+    hojixv.Position = Vector2.new(Mouse.X,Mouse.Y+35)
+    CamCircleFOV.Position = Vector2.new(Mouse.X,Mouse.Y+35)
+    task.wait()
+end)
+
+local libary = loadstring(game:HttpGet("https://raw.githubusercontent.com/imagoodpersond/puppyware/main/lib"))()
+local NotifyLibrary = loadstring(game:HttpGet("https://raw.githubusercontent.com/imagoodpersond/puppyware/main/notify"))()
+local Notify = NotifyLibrary.Notify
+makefolder("Example")
+
+local Window = libary:new({name = "Rat Ware", accent = Color3.fromRGB(210, 149, 252), textsize = 18})
+local Legit = Window:page({name = "Legit"})
+
+local Silentaim = Legit:section({name = "Bullet Redirection", side = "left",size = 420})
+local Camlock = Legit:section({name = "Aim Assist", side = "Right",size = 445})
+local Both = Legit:section({name = "Both", side = "Left",size = 103})
+
+local Rage = Window:page({name = "Rage"})
+local TargetSection = Rage:section({name = "Target Aim", side = "left",size = 350})
+local StrafeSection = Rage:section({name = "Target Aim", side = "left",size = 150})
+local CFrameSection = Rage:section({name = "CFrame", side = "right",size = 80})
+local DrawingSection = Rage:section({name = "Drawings", side = "right",size = 130})
+
+-- Visuals Page
+local Visuals = Window:page({name = "Visuals"})
+local VisualSection = Visuals:section({name = "ESP", side = "left", size = 450})
+local ColorSection = Visuals:section({name = "Settings", side = "right", size = 200})
+
+VisualSection:toggle({name = "Enabled", def = false, callback = function(Boolean)
+    VIN9.Visuals.Enabled = Boolean
+end})
+
+VisualSection:toggle({name = "Box (2D)", def = false, callback = function(Boolean)
+    VIN9.Visuals.Box = Boolean
+end})
+
+VisualSection:toggle({name = "Health Bar", def = false, callback = function(Boolean)
+    VIN9.Visuals.HealthBar = Boolean
+end})
+
+VisualSection:toggle({name = "Distance", def = false, callback = function(Boolean)
+    VIN9.Visuals.Distance = Boolean
+end})
+
+VisualSection:toggle({name = "Name / DisplayName", def = false, callback = function(Boolean)
+    VIN9.Visuals.Username = Boolean
+end})
+
+VisualSection:toggle({name = "Skeleton", def = false, callback = function(Boolean)
+    VIN9.Visuals.Skeleton = Boolean
+end})
+
+ColorSection:colorpicker({name = "Visuals Color", def = Color3.fromRGB(255, 255, 255), callback = function(Value)
+    VIN9.Visuals.Color = Value
+end})
+
+-- Drawing Section Logic
+DrawingSection:toggle({name = "Tracer", def = false, callback = function(Boolean)
+    VIN9.Target.Drawings.Tracer = Boolean
+end})
+
+DrawingSection:slider({name = "Thickness", def = 1, max = 10, min = 1, rounding = false, callback = function(Value)
+    VIN9.Target.Drawings.Thickness = Value
+end})
+
+DrawingSection:slider({name = "Transparency", def = 1, max = 1, min = 0.1, rounding = false, callback = function(Value)
+    VIN9.Target.Drawings.Transparency = Value
+end})
+
+CFrameSection:toggle({name = "Enabled", def = false, callback = function(Boolean)
+    cframespeedtoggle = Boolean
+end})
+
+CFrameSection:slider({name = "Speed", def = 2, max = 10, min = 1, rounding = false, callback = function(Value)
+    speedvalue = Value
+end})
+
+TargetSection:toggle({name = "Enabled", def = false, callback = function(Boolean)
+    VIN9.Target.Enabled = Boolean
+end})
+
+TargetSection:dropdown({name = "Key", def = "c", max = 7, options = {"c", "q", "x", "z","t", "v", "g", "y"}, callback = function(part)
+    VIN9.Target.Keybind = part
+end})
+
+TargetSection:dropdown({name = "Part", def = "HumanoidRootPart", max = 7, options = {"Head", "HumanoidRootPart", "UpperTorso", "LowerTorso","LeftHand", "RightHand", "LeftFoot", "RightFoot"}, callback = function(part)
+    VIN9.Target.Part = part
+end})
+
+TargetSection:toggle({name = "Spectate", def = false, callback = function(Boolean)
+    VIN9.Target.Spectate = Boolean
+end})
+
+TargetSection:toggle({name = "Look At", def = false, callback = function(Boolean)
+    VIN9.Target.LookAt = Boolean
+end})
+
+TargetSection:toggle({name = "Resolver", def = false, callback = function(Boolean)
+    VIN9.Target.Resolver = Boolean
+end})
+
+TargetSection:toggle({name = "Notifications", def = false, callback = function(Boolean)
+    VIN9.Target.Notify = Boolean
+end})
+
+TargetSection:slider({name = "Prediction", def = 0.3, max = 0.4, min = 0.01, rounding = false, callback = function(Value)
+    VIN9.Target.Prediction = Value
+end})
+
+TargetSection:slider({name = "Resolver Tune", def = 0.3, max = 0.4, min = 0.01, rounding = false, callback = function(Value)
+    VIN9.Target.ResolverTune = Value
+end})
+
+StrafeSection:toggle({name = "Target Strafe", def = false, callback = function(Boolean)
+    VIN9.Target.TargetStrafe = Boolean
+end})
+
+StrafeSection:slider({name = "Radius", def = 5, max = 20, min = 1, rounding = false, callback = function(Value)
+    VIN9.Target.StrafeRadius = Value
+end})
+
+StrafeSection:slider({name = "Speed", def = 10, max = 100, min = 1, rounding = false, callback = function(Value)
+    VIN9.Target.StrafeSpeed = Value
+end})
+
+StrafeSection:slider({name = "Height", def = 0, max = 20, min = 0, rounding = false, callback = function(Value)
+    VIN9.Target.StrafeHeight = Value
+end})
+
+Silentaim:toggle({name = "Enabled", def = false, callback = function(Boolean)
+    VIN9.Silent.Enabled = Boolean
+end})
+
+Silentaim:toggle({name = "Show FOV", def = false, callback = function(Boolean)
+    hojixv.Visible = Boolean
+end})
+
+Silentaim:toggle({name = "Resolver", def = false, callback = function(Boolean)
+    VIN9.Silent.Resolver = Boolean
+end})
+
+Silentaim:toggle({name = "Use Closest Part", def = false, callback = function(Boolean)
+    VIN9.Silent.UseClosestPart = Boolean
+end})
+
+Silentaim:toggle({name = "Anti Ground Shots", def = false, callback = function(Boolean)
+    VIN9.Silent.AntiGroundShots = Boolean
+end})
+
+Silentaim:toggle({name = "Use Air Part", def = false, callback = function(Boolean)
+    VIN9.Silent.UseAirPart = Boolean
+end})
+
+Silentaim:toggle({name = "KO Check", def = false, callback = function(Boolean)
+    VIN9.Silent.KoCheck = Boolean
+end})
+
+Silentaim:toggle({name = "Grabbed Check", def = false, callback = function(Boolean)
+    VIN9.Silent.GrabbedCheck = Boolean
+end})
+
+Silentaim:slider({name = "Prediction", def = 0.3, max = 0.4, min = 0.01, rounding = false, callback = function(Value)
+    VIN9.Silent.Prediction = Value
+end})
+
+Silentaim:slider({name = "Radius", def = 20, max = 250, min = 1, rounding = true, callback = function(Value)
+    hojixv.Radius = Value*3
+end})
+
+Silentaim:slider({name = "HitChance", def = 100, max = 100, min = 1, rounding = true, callback = function(Value)
+    VIN9.Silent.Hitchance = Value
+end})
+
+Silentaim:slider({name = "AntiGround Shots Value", def = 5, max = 10, min = 1, rounding = true, callback = function(Value)
+    VIN9.Silent.AntiGroundValue = Value
+end})
+
+Silentaim:slider({name = "Resolver Tuning", def = 0.3, max = 0.2, min = 0.1, rounding = false, callback = function(Value)
+    VIN9.Silent.ResolverTune = Value
+end})
+
+Silentaim:dropdown({name = "Part", def = "HumanoidRootPart", max = 7, options = {"Head", "HumanoidRootPart", "UpperTorso", "LowerTorso","LeftHand", "RightHand", "LeftFoot", "RightFoot"}, callback = function(part)
+    VIN9.Silent.Part = part
+end})
+
+Silentaim:dropdown({name = "Air Part", def = "Head", max = 7, options = {"Head", "HumanoidRootPart", "UpperTorso", "LowerTorso","LeftHand", "RightHand", "LeftFoot", "RightFoot"}, callback = function(part)
+    VIN9.Silent.AirPart = part
+end})
+
+Camlock:toggle({name = "Enabled", def = false, callback = function(Boolean)
+    VIN9.Cam.Enabled = Boolean
+end})
+
+Camlock:toggle({name = "Smoothing", def = false, callback = function(Boolean)
+    VIN9.Cam.UseSmoothing = Boolean
+end})
+
+Camlock:toggle({name = "Add Shake", def = false, callback = function(Boolean)
+    VIN9.Cam.UseShake = Boolean
+end})
+
+Camlock:toggle({name = "Show FOV", def = false, callback = function(Boolean)
+    CamCircleFOV.Visible = Boolean
+end})
+
+Camlock:toggle({name = "Use Circle Radius", def = false, callback = function(Boolean)
+    VIN9.Cam.UseCircleRadius = Boolean
+end})
+
+Camlock:toggle({name = "Resolver", def = false, callback = function(Boolean)
+    VIN9.Cam.Resolver = Boolean
+end})
+
+Camlock:toggle({name = "Unlock On Target Death", def = false, callback = function(Boolean)
+    VIN9.Cam.UnlockOnTargetDeath = Boolean
+end})
+
+Camlock:toggle({name = "Unlock On My Death", def = false, callback = function(Boolean)
+    VIN9.Cam.UnlockOnOwnDeath = Boolean
+end})
+
+Camlock:slider({name = "Prediction", def = 0.3, max = 0.4, min = 0.01, rounding = false, callback = function(Value)
+    VIN9.Cam.Prediction = Value
+end})
+
+Camlock:slider({name = "Smoothing Amount", def = 0.02, max = 1, min = 0.001, rounding = false, callback = function(Value)
+    VIN9.Cam.SmoothingAmount = Value
+end})
+
+Camlock:slider({name = "Shake Value", def = 40, max = 100, min = 1, rounding = false, callback = function(Value)
+    VIN9.Cam.ShakeValue = Value
+end})
+
+Camlock:slider({name = "Shake Multiplyer", def = 1, max = 10, min = 1, rounding = false, callback = function(Value)
+    VIN9.Cam.ShakeMultiplyer = Value
+end})
+
+Camlock:slider({name = "Resolver Tune", def = 0.13, max = 0.2, min = 0.1, rounding = false, callback = function(Value)
+    VIN9.Cam.ResolverTune = Value
+end})
+
+Camlock:slider({name = "Radius", def = 20, max = 250, min = 1, rounding = false, callback = function(Value)
+    CamCircleFOV.Radius = Value*3
+end})
+
+Camlock:dropdown({name = "Part", def = "Head", max = 7, options = {"Head", "HumanoidRootPart", "UpperTorso", "LowerTorso","LeftHand", "RightHand", "LeftFoot", "RightFoot"}, callback = function(part)
+    VIN9.Cam.Part = part
+end})
+
+Camlock:dropdown({name = "Key", def = "c", max = 7, options = {"c", "q", "x", "z","t", "v", "g", "y"}, callback = function(part)
+    VIN9.Cam.Keybind = part
+end})
+
+Both:toggle({name = "Visible Check", def = false, callback = function(Boolean)
+    VIN9.Both.VisibleCheck = Boolean
+end})
+
+Both:toggle({name = "Friend Check", def = false, callback = function(Boolean)
+    VIN9.Both.FriendCheck = Boolean
+end})
+
+Both:toggle({name = "Crew Check", def = false, callback = function(Boolean)
+    VIN9.Both.CrewCheck = Boolean
+end})
+
+Both:toggle({name = "Team Check", def = false, callback = function(Boolean)
+    VIN9.Both.TeamCheck = Boolean
+end})
+
+local Settings = Window:page({name = "Settings"})
+local ConfigSection = Settings:section({name = "Config",side = "right", size = 250})
+local ConfigLoader = ConfigSection:configloader({folder = "Example"})
+
+function Notify(Text)
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "VIN9",
+        Text = Text,
+        Duration = VIN9.Both.Duration,
+    })
+end
+
+local ChanceOfHitting = function(Number)
+    Number = math.floor(Number)
+    local Chance = math.floor(Random.new().NextNumber(Random.new(), 0, 1) * 100) / 100
+    return Chance <= Number / 100
+end
+
+local function ClosestPartToCursor(Target)
+    local closestPart
+    local shortestDistance = 9e9
+
+    for _, v in next, Target:GetChildren() do
+        if v:IsA("Part") or v:IsA("MeshPart") then
+                local WorldToViewP = game:GetService("Workspace").CurrentCamera:WorldToScreenPoint(v.Position)
+                local Distance = (Vector2.new(WorldToViewP.X, WorldToViewP.Y) -
+                                    Vector2.new(Mouse.X, Mouse.Y)).Magnitude
+            if Distance < shortestDistance then
+                shortestDistance = Distance
+                closestPart = v
+            end
+        end
+    end
+    return closestPart
+end
+
+local function hojiownsu()
+    local target = nil
+    local distance = 9e9
+    local players = game:GetService("Players"):GetPlayers()
+    local localPlayer = game:GetService("Players").LocalPlayer
+    local camera = game:GetService("Workspace").CurrentCamera
+    local Probability = ChanceOfHitting(VIN9.Silent.Hitchance)
+
+    if (not Probability) then
+            return nil
+        end
+    
+    for _, player in pairs(players) do
+        if player ~= localPlayer and player.Character and player.Character:FindFirstChild("HumanoidRootPart") and player.Character:FindFirstChild("Humanoid") then
+            local castingFrom = CFrame.new(camera.CFrame.Position, player.Character[VIN9.Silent.Part].CFrame.Position) * CFrame.new(0, 0, -4)
+            local ray = Ray.new(castingFrom.Position, castingFrom.LookVector * 9000)
+            local hitPart, hitPosition = game:GetService("Workspace"):FindPartOnRayWithIgnoreList(ray, {localPlayer.Character:FindFirstChild("Head")})
+            local rootDistance = (player.Character[VIN9.Silent.Part].Position - hitPosition).magnitude
+            
+            if rootDistance < 4 then
+                local rootPosition, visible = camera:WorldToViewportPoint(player.Character[VIN9.Silent.Part].Position)
+                if visible then
+                    local realDistance = (Vector2.new(Mouse.X, Mouse.Y) - Vector2.new(rootPosition.X, rootPosition.Y)).Magnitude
+                    if realDistance < distance and realDistance < hojixv.Radius then
+                        distance = realDistance
+                        target = player.Character
+                    end
+                end
+
+                if VIN9.Silent.KoCheck and player then
+                    local KoCheck = player.Character.BodyEffects["K.O"].Value
+                    if KoCheck then
+                        distance = nil
+                        target = nil
+                    end
+                end
+                if VIN9.Silent.GrabbedCheck and player then
+                    local Grabbed = player.Character:FindFirstChild("GRABBING_CONSTRAINT") ~= nil
+                    if Grabbed then
+                        distance = nil
+                        target = nil
+                    end
+                end
+                if VIN9.Both.VisibleCheck and player then
+                    if player.Character.Head.Transparency > 0.5 then
+                        distance = nil
+                        target = nil
+                    end
+                end
+                if VIN9.Both.CrewCheck and player then
+                    if player.DataFolder.Information:FindFirstChild("Crew").Value == game.Players.LocalPlayer.DataFolder.Information:FindFirstChild("Crew").Value then
+                        distance = nil
+                        target = nil
+                    end
+                end
+                if VIN9.Both.FriendCheck and player then
+                    if game.Players.LocalPlayer:IsFriendsWith(player.UserId) then
+                        distance = nil
+                        target = nil
+                    end
+                end
+                if VIN9.Both.TeamCheck and player then
+                    if player.Team == game.Players.LocalPlayer.Team then
+                        distance = nil
+                        target = nil
+                    end
+                end
+            end
+        end
+
+    end
+    return target
+end
+
+function ClosestPlayer()
+    local NearestPlayer = nil
+    local shortestDistance = 300
+    for _, otherPlayer in pairs(game.Players:GetPlayers()) do
+        if otherPlayer ~= game.Players.LocalPlayer and otherPlayer.Character and otherPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            local otherPlayerPosition = otherPlayer.Character.HumanoidRootPart.Position
+            local pos = game:GetService("Workspace").CurrentCamera:WorldToViewportPoint(otherPlayerPosition)
+            local distance = (Vector2.new(pos.X, pos.Y) - Vector2.new(game.Players.LocalPlayer:GetMouse().X, game.Players.LocalPlayer:GetMouse().Y)).Magnitude
+            if distance < shortestDistance  then
+                if VIN9.Cam.UseCircleRadius and distance < CamCircleFOV.Radius then
+                    NearestPlayer = otherPlayer
+                    shortestDistance = distance
+                else
+                    NearestPlayer = otherPlayer
+                    shortestDistance = distance
+                end
+            end
+        end
+    end
+    return NearestPlayer
+end
+
+CamKeybind = false
+TargetKeybind = false
+    Mouse.KeyDown:Connect(function(ChosenKey)
+        if ChosenKey == VIN9.Cam.Keybind and VIN9.Cam.Enabled then
+                if CamKeybind == false then
+                    CamKeybind = true
+                    MrChosenOne = ClosestPlayer()
+                    if VIN9.Both.Notifications then
+                        Notify("Locked Onto "..MrChosenOne.DisplayName)
+                    end
+                elseif CamKeybind == true then
+                    CamKeybind = false
+                    if VIN9.Both.Notifications then
+                        Notify("No Longer Locked On")
+                    end
+                end
+    
+        end
+    end)
+
+task.spawn(function()
+    while true do
+    task.wait()
+        if VIN9.Silent.UseClosestPart and VIN9.Silent.Enabled and hojixvz and hojixvz[VIN9.Silent.Part] then
+            VIN9.Silent.Part = tostring(ClosestPartToCursor(hojixvz))
+        end
+    end
+end)
+
+task.spawn(function()
+    while true do
+        task.wait()
+        if CamKeybind then
+            if CamKeybind and MrChosenOne and MrChosenOne.Parent then
+            local Opp = MrChosenOne.Character[VIN9.Cam.Part].Position + MrChosenOne.Character[VIN9.Cam.Part].Velocity * VIN9.Cam.Prediction
+            local Mop = MrChosenOne.Character.Humanoid.MoveDirection
+            
+            if VIN9.Cam.Resolver and CamKeybind and MrChosenOne then
+                Mop = Mop * 16
+                Opp = MrChosenOne.Character[VIN9.Cam.Part].Position + Mop * VIN9.Cam.ResolverTune
+            end
+                if VIN9.Cam.UseSmoothing == true then
+                    Camera.CFrame = Camera.CFrame:Lerp(CFrame.new(Camera.CFrame.p, Opp) 
+                        , VIN9.Cam.SmoothingAmount , VIN9.Cam.EasingStyle, VIN9.Cam.EasingDirection)
+                    if VIN9.Cam.UseShake then
+                        Camera.CFrame = Camera.CFrame:Lerp(CFrame.new(Camera.CFrame.p, Opp + Vector3.new(math.random(-VIN9.Cam.ShakeValue,VIN9.Cam.ShakeValue),math.random(-VIN9.Cam.ShakeValue,VIN9.Cam.ShakeValue),math.random(-VIN9.Cam.ShakeValue,VIN9.Cam.ShakeValue)) * VIN9.Cam.ShakeMultiplyer ) 
+                        , VIN9.Cam.SmoothingAmount , VIN9.Cam.EasingStyle, VIN9.Cam.EasingDirection)
+                    end
+                else
+                    Camera.CFrame = CFrame.new(Camera.CFrame.p, Opp)
+
+                    if VIN9.Cam.UseShake then
+                        Camera.CFrame = CFrame.new(Camera.CFrame.p, Opp + Vector3.new(math.random(-VIN9.Cam.ShakeValue,VIN9.Cam.ShakeValue),math.random(-VIN9.Cam.ShakeValue,VIN9.Cam.ShakeValue),math.random(-VIN9.Cam.ShakeValue,VIN9.Cam.ShakeValue)) * VIN9.Cam.ShakeMultiplyer )
+                    end
+                end
+
+                if VIN9.Cam.UnlockOnTargetDeath then
+                    if MrChosenOne.Character.BodyEffects["K.O"].Value then
+                        CamKeybind = false
+                        if VIN9.Both.Notifications then
+                            Notify("No Longer Attached")
+                        end
+                    end
+                end 
+                if VIN9.Cam.UnlockOnOwnDeath then
+                    if game.Players.LocalPlayer.Character.BodyEffects["K.O"].Value then
+                        CamKeybind = false
+                        if VIN9.Both.Notifications then
+                            Notify("No Longer Attached")
+                        end
+                    end
+                end 
+                if VIN9.Both.VisibleCheck then
+                    if MrChosenOne.Character.Head.Transparency > 0.5 then
+                        CamKeybind = false
+                        if VIN9.Both.Notifications then
+                            Notify("No Longer Attached")
+                        end
+                    end
+                end
+                if VIN9.Both.CrewCheck then
+                    if MrChosenOne.DataFolder.Information:FindFirstChild("Crew").Value == game.Players.LocalPlayer.DataFolder.Information:FindFirstChild("Crew").Value then
+                        CamKeybind = false
+                        if VIN9.Both.Notifications then
+                            Notify("No Longer Attached")
+                        end
+                    end
+                end
+                if VIN9.Both.FriendCheck then
+                    if game.Players.LocalPlayer:IsFriendsWith(MrChosenOne.UserId) then
+                        CamKeybind = false
+                        if VIN9.Both.Notifications then
+                            Notify("No Longer Attached")
+                        end
+                    end
+                end
+                if VIN9.Both.TeamCheck then
+                    if MrChosenOne.Team == game.Players.LocalPlayer.Team then
+                        CamKeybind = false
+                        if VIN9.Both.Notifications then
+                            Notify("No Longer Attached")
+                        end
+                    end
+                end
+            end
+        end
+    end
+end)
+
+    local function pointOnCircle(angle)
+        l
